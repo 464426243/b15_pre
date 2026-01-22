@@ -8,7 +8,8 @@ public class GameFrame extends JFrame {
     private JPanel buttonPanel;
     private JButton hitButton;
     private JButton stayButton;
-    
+    private JButton playAgainButton;
+
     private int boardWidth = 600;
     private int boardHeight = 600;
 
@@ -26,15 +27,19 @@ public class GameFrame extends JFrame {
         buttonPanel = new JPanel();
         hitButton = new JButton("Hit");
         stayButton = new JButton("Stay");
+        playAgainButton = new JButton("Play Again");
     }
 
     private void setupLayout() {
         add(gamePanel);
-        
+
         hitButton.setFocusable(false);
         buttonPanel.add(hitButton);
         stayButton.setFocusable(false);
         buttonPanel.add(stayButton);
+        playAgainButton.setFocusable(false);
+        playAgainButton.setVisible(false);
+        buttonPanel.add(playAgainButton);
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -55,6 +60,12 @@ public class GameFrame extends JFrame {
                 endGame();
             }
         });
+
+        playAgainButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                restartGame();
+            }
+        });
     }
 
     private void setupFrame() {
@@ -69,6 +80,7 @@ public class GameFrame extends JFrame {
     private void endGame() {
         hitButton.setEnabled(false);
         stayButton.setEnabled(false);
+        playAgainButton.setVisible(false);
         game.dealerPlay();
         gamePanel.repaint();
         gamePanel.startEndGameSequence();
@@ -82,6 +94,14 @@ public class GameFrame extends JFrame {
         game.restartGame();
         hitButton.setEnabled(true);
         stayButton.setEnabled(true);
+        playAgainButton.setVisible(false);
         gamePanel.repaint();
+    }
+
+    public void showPlayAgainButton() {
+        playAgainButton.setVisible(true);
+        playAgainButton.setEnabled(true);
+        buttonPanel.revalidate();
+        buttonPanel.repaint();
     }
 }

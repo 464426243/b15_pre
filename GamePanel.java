@@ -9,7 +9,7 @@ public class GamePanel extends JPanel {
     private BlackJack game;
     private int cardWidth = 111;
     private int cardHeight = 155;
-    
+
     // For end game delay/animation sequence
     private boolean isAnimating = false;
     private long animationStartTime;
@@ -40,7 +40,7 @@ public class GamePanel extends JPanel {
             }
         });
         animationTimer.setRepeats(true);
-        
+
         delayTimer = new Timer(ANIMATION_DELAY_MS, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -53,29 +53,29 @@ public class GamePanel extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        
+
         try {
-            //draw hidden card
+            // draw hidden card
             Image hiddenCardImg = new ImageIcon(getClass().getResource("./cards/BACK.png")).getImage();
             if (!game.isGameActive()) {
                 hiddenCardImg = new ImageIcon(getClass().getResource(game.getHiddenCard().getImagePath())).getImage();
             }
             g.drawImage(hiddenCardImg, 20, 20, cardWidth, cardHeight, null);
 
-            //draw dealer's hand
+            // draw dealer's hand
             ArrayList<Card> dealerHand = game.getDealerHand();
             for (int i = 0; i < dealerHand.size(); i++) {
                 Card card = dealerHand.get(i);
                 Image cardImg = new ImageIcon(getClass().getResource(card.getImagePath())).getImage();
-                g.drawImage(cardImg, cardWidth + 25 + (cardWidth + 5)*i, 20, cardWidth, cardHeight, null);
+                g.drawImage(cardImg, cardWidth + 25 + (cardWidth + 5) * i, 20, cardWidth, cardHeight, null);
             }
 
-            //draw player's hand
+            // draw player's hand
             ArrayList<Card> playerHand = game.getPlayerHand();
             for (int i = 0; i < playerHand.size(); i++) {
                 Card card = playerHand.get(i);
                 Image cardImg = new ImageIcon(getClass().getResource(card.getImagePath())).getImage();
-                g.drawImage(cardImg, 20 + (cardWidth + 5)*i, 320, cardWidth, cardHeight, null);
+                g.drawImage(cardImg, 20 + (cardWidth + 5) * i, 320, cardWidth, cardHeight, null);
             }
 
             if (!game.isGameActive()) {
@@ -103,7 +103,7 @@ public class GamePanel extends JPanel {
                     double progress = (double) elapsed / ANIMATION_DURATION_MS;
                     // Linearly interpolate font size
                     int panelMinDim = Math.min(getWidth(), getHeight());
-                    int targetSize = Math.min(MAX_FONT_SIZE, (int)(panelMinDim * 0.8));
+                    int targetSize = Math.min(MAX_FONT_SIZE, (int) (panelMinDim * 0.8));
                     fontSize = (int) (INITIAL_FONT_SIZE + progress * (targetSize - INITIAL_FONT_SIZE));
                 }
                 g.setFont(new Font("Arial", Font.PLAIN, fontSize));
@@ -125,16 +125,16 @@ public class GamePanel extends JPanel {
             delayTimer.start();
         }
     }
-    
+
     private void startAnimation() {
         isAnimating = true;
         animationStartTime = System.currentTimeMillis();
         animationTimer.start();
     }
-    
+
     private void stopAnimation() {
         animationTimer.stop();
         isAnimating = false;
-        gameFrame.restartGame();
+        gameFrame.showPlayAgainButton();
     }
 }
